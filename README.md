@@ -138,3 +138,13 @@ AGPLv3 (BookOasis 코어와 동일).
   (github-raw, raw_base_url=저장소 루트)를 선언해 허브 검증 실패를 고쳤다.
   이전 구조(`series_tracker/` 하위 폴더 + 매니페스트 없음)는 허브가
   루트에서 `VERSION`/모듈을 찾지 못해 "검증 실패"로 표시됐다.
+
+## 플러그인 허브 검증 수정 (v1.6.2)
+
+- `__init__.py`에 `from .series_tracker import SeriesTrackerMetadataProvider`
+  상대 import를 넣었다. 저장소 이름(`bookoasis-plugins`)과 플러그인
+  파일명(`series_tracker.py`)이 달라서, 허브 카탈로그 검증이 저장소명
+  기반 후보 파일(`bookoasis_plugins.py` 등)만 찾다가 실패하고
+  `__init__.py`의 상대 import를 따라가는데 그 파일이 비어 있어
+  Provider를 찾지 못했다. 이 때문에 "검증 실패"로 표시되고
+  정상 설치가 되지 않았다.
