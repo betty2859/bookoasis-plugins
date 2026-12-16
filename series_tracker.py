@@ -1301,6 +1301,21 @@ class SeriesTrackerMetadataProvider(BaseMetadataProvider):
         "order": 72,
         "sessions": "all",
     }
+    # 플러그인 허브 검증/자동 업데이트 계약 (가이드 update_manifest).
+    # 저장소 루트에 플러그인 파일이 그대로 놓이는 구조라 raw_base_url은
+    # 저장소 루트를 가리킨다. 리터럴 dict로 선언해야 정적 검증이 읽는다.
+    update_manifest = {
+        "enabled": True,
+        "provider": "github-raw",
+        "raw_base_url": "https://raw.githubusercontent.com/betty2859/bookoasis-plugins/main",
+        "files": [
+            "series_tracker.py", "__init__.py", "VERSION", "README.md",
+            "index.html", "style.css", "script.js",
+        ],
+        "version_file": "VERSION",
+        "version_key": "plugin version",
+        "show_sample_update_button": True,
+    }
 
     def search(self, db_type, query):
         return []
