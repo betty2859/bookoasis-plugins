@@ -1,0 +1,78 @@
+<div class="st-wrap">
+  <div class="st-hero">
+    <div class="st-brand">
+      <div class="st-logo"><i class="fa-solid fa-tower-broadcast"></i></div>
+      <div>
+        <h2>시리즈 추적 센터</h2>
+        <p>연재 · 완결 · 휴재와 최근 업데이트를 시리즈 단위로 한눈에 · 낮은 신뢰도는 제목·작가를 고쳐 다시 검증</p>
+      </div>
+    </div>
+    <div class="st-actions">
+      <button id="st-refresh" type="button" class="st-btn st-btn-ghost"><i class="fa-solid fa-rotate-right"></i> 새로고침</button>
+      <button id="st-csv" type="button" class="st-btn st-btn-primary"><i class="fa-solid fa-download"></i> 내보내기 CSV</button>
+    </div>
+  </div>
+
+  <nav class="st-nav">
+    <a href="#st-recent-sec" data-filter="all" class="st-nav-item is-active"><i class="fa-solid fa-bolt"></i> 최근 업데이트 <span id="st-nav-recent" class="st-badge">-</span></a>
+    <a href="#st-recent-sec" data-filter="reading" class="st-nav-item"><i class="fa-solid fa-book-open"></i> 읽는 중 <span id="st-nav-reading" class="st-badge st-badge-violet">-</span></a>
+    <a href="#st-recent-sec" data-filter="favorite" class="st-nav-item"><i class="fa-solid fa-heart"></i> 찜한 시리즈 <span id="st-nav-fav" class="st-badge st-badge-rose">-</span></a>
+    <a href="#st-stalled-sec" class="st-nav-item"><i class="fa-solid fa-hourglass-half"></i> 오래 멈춘 연재 <span id="st-nav-stalled" class="st-badge st-badge-amber">-</span></a>
+    <span id="st-at" class="st-at"></span>
+  </nav>
+
+  <h3 class="st-title">연재 현황</h3>
+  <p id="st-subtitle" class="st-subtitle">불러오는 중...</p>
+  <div id="st-kpis" class="st-kpis"></div>
+
+  <section id="st-recent-sec" class="st-panel st-main-panel">
+    <div class="st-panel-head">
+      <h3 id="st-main-title">최근 업데이트 <span class="st-head-sub">최근 30일 · 새 권이 들어온 시리즈</span></h3>
+      <div class="st-search"><i class="fa-solid fa-magnifying-glass"></i><input id="st-q" type="text" placeholder="시리즈·작가·라이브러리 검색"></div>
+    </div>
+    <div id="st-filters" class="st-filters">
+      <button type="button" data-f="all" class="is-active">전체</button>
+      <button type="button" data-f="0">연재</button>
+      <button type="button" data-f="2">완결</button>
+      <button type="button" data-f="1">휴재</button>
+      <button type="button" data-f="reading">읽는 중</button>
+      <button type="button" data-f="favorite">찜</button>
+      <button type="button" data-f="mismatch">⚠ 메타 불일치</button>
+      <span class="st-sort">
+        <select id="st-sort" aria-label="정렬">
+          <option value="recent">최근 업데이트순</option>
+          <option value="count">권수 많은순</option>
+          <option value="new7">새 권 많은순</option>
+          <option value="name">이름순</option>
+        </select>
+      </span>
+    </div>
+    <p id="st-filter-note" class="st-note"></p>
+    <div id="st-fixbar" class="st-fixbar" style="display:none"></div>
+    <div id="st-recent" class="st-grid"></div>
+  </section>
+
+
+  <section id="st-stalled-sec" class="st-panel st-main-panel">
+    <div class="st-panel-head">
+      <h3>오래 멈춘 연재 <span class="st-head-sub">연재 상태인데 60일 넘게 새 권이 없음 · 오래된 순</span></h3>
+      <span id="st-stalled-count" class="st-badge st-badge-amber">-</span>
+    </div>
+    <div id="st-stalled" class="st-grid"></div>
+    <div id="st-hiatus-wrap">
+      <h4 class="st-subhead">휴재로 표시된 시리즈</h4>
+      <div id="st-hiatus" class="st-grid"></div>
+    </div>
+  </section>
+</div>
+
+<div id="st-modal" class="st-modal" style="display:none" role="dialog" aria-modal="true" aria-labelledby="st-modal-title">
+  <div class="st-modal-box">
+    <h3 id="st-modal-title">메타 수정 미리보기</h3>
+    <div id="st-modal-body" class="st-modal-body"></div>
+    <div class="st-modal-actions">
+      <button type="button" id="st-modal-cancel" class="st-btn st-btn-ghost">취소</button>
+      <button type="button" id="st-modal-confirm" class="st-btn st-btn-primary">확인하고 수정</button>
+    </div>
+  </div>
+</div>
