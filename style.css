@@ -171,3 +171,48 @@ a.st-item:hover{border-color:color-mix(in srgb,var(--st-teal) 60%,var(--app-bord
   font-weight:800;cursor:pointer;padding:.35rem 0}
 .st-manual-reset:hover{text-decoration:underline}
 .st-manual-reset[disabled]{opacity:.55;cursor:wait}
+
+
+/* v1.6.3 — 절제된 UI: 둥근 알약·다색 배지 축소, 단일 강조색 통일 */
+.st-wrap{--st-accent:#7c6aae;--st-accent-strong:#6d5ca3;--st-danger:#c65d68;border-radius:8px}
+.st-hero,.st-nav,.st-kpi,.st-panel,.st-card,.st-item,.st-lib,.st-modal-box{border-radius:8px;box-shadow:none}
+.st-hero{background:var(--app-bg-card)}
+.st-logo{width:44px;height:44px;flex-basis:44px;border-radius:6px;background:var(--st-accent);box-shadow:none;font-size:1.25rem}
+.st-btn{border-radius:6px;padding:.62rem .95rem;font-weight:700;box-shadow:none}
+.st-btn:hover,.st-kpi:hover,.st-card:hover,.st-lib:hover,a.st-item:hover,.st-filters button:hover,.st-fix-btn:hover,.st-manual-btn:hover{transform:none;filter:none}
+.st-btn-primary{background:var(--st-accent);box-shadow:none}
+.st-btn-primary:hover{background:var(--st-accent-strong)}
+.st-nav{padding:.35rem;border-radius:8px}
+.st-nav-item{border-radius:5px;padding:.55rem .8rem}
+.st-nav-item.is-active{background:var(--st-accent);color:#fff}
+.st-badge,.st-badge-violet,.st-badge-rose,.st-badge-amber{min-width:1.45rem;padding:.1rem .38rem;border-radius:4px;background:color-mix(in srgb,var(--app-text-muted) 20%,transparent);color:var(--app-text-secondary);font-weight:700}
+.st-nav-item.is-active .st-badge{background:rgba(255,255,255,.2);color:#fff}
+.st-kpi{padding:1rem}
+.st-kpi-icon{width:34px;height:34px;flex-basis:34px;border-radius:6px;background:color-mix(in srgb,var(--st-accent) 18%,transparent)!important;color:var(--st-accent)}
+.st-kpi-value{font-size:1.9rem}
+.st-bar,.st-bar>i{border-radius:3px}
+.st-chip,.st-pill,.st-score-badge,.st-lib-miss span{border-radius:4px}
+.st-chip{padding:.34rem .55rem}
+.st-item-icon,.st-card-icon{border-radius:6px;background:color-mix(in srgb,var(--app-text-muted) 18%,transparent);color:var(--app-text-secondary)}
+.st-pill{padding:.24rem .48rem;font-weight:700;background:color-mix(in srgb,var(--app-text-muted) 16%,transparent);color:var(--app-text-secondary)}
+.st-pill-ongoing,.st-pill-done,.st-pill-hiatus,.st-pill-unknown,.st-pill-new,.st-pill-reading,.st-pill-fav,.st-pill-ext,.st-pill-high,.st-pill-mid,.st-pill-lack{background:color-mix(in srgb,var(--app-text-muted) 16%,transparent);color:var(--app-text-secondary)}
+.st-pill-new{color:var(--st-accent);background:color-mix(in srgb,var(--st-accent) 14%,transparent)}
+.st-pill-mismatch{background:color-mix(in srgb,var(--st-danger) 16%,transparent);color:var(--st-danger)}
+.st-card-ext.is-mismatch{color:var(--st-danger)}
+.st-search{border-radius:6px;padding:.48rem .75rem}
+.st-filters{gap:.3rem}
+.st-filters button{border-radius:5px;padding:.48rem .75rem}
+.st-filters button.is-active{background:var(--st-accent);border-color:var(--st-accent)}
+.st-sort select{border-radius:5px;padding:.48rem .7rem}
+.st-card,.st-item,.st-lib{border-radius:8px}
+.st-card:hover,.st-lib:hover,a.st-item:hover,.st-kpi:hover{border-color:color-mix(in srgb,var(--st-accent) 55%,var(--app-border))}
+.st-fix-btn,.st-manual-btn{border-radius:5px;padding:.5rem .8rem;font-weight:700}
+.st-fix-btn{background:var(--st-danger)}
+.st-manual-btn{border-color:var(--app-border);background:var(--app-bg-card);color:var(--app-text-primary)}
+.st-manual-btn:hover{background:var(--app-bg-card-hover)}
+.st-manual-input,.st-manual-check,.st-manual-result,.st-preview-item,.st-empty{border-radius:6px}
+.st-manual-check{background:transparent}
+.st-manual-input:focus{border-color:var(--st-accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--st-accent) 20%,transparent)}
+.st-manual-check input{accent-color:var(--st-accent)}
+.st-manual-result.is-ok,.st-manual-result.is-warn{background:transparent;color:var(--app-text-primary)}
+.st-manual-reset{color:var(--st-danger)}
