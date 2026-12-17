@@ -371,14 +371,14 @@
     $('#st-stalled-count').textContent = (k.stalled || 0) + '개';
 
     const kpis = $('#st-kpis'); kpis.textContent = '';
-    kpis.appendChild(kpi('fa-solid fa-tower-broadcast', 'linear-gradient(145deg,#a78bfa,#7c3aed)',
+    kpis.appendChild(kpi('fa-solid fa-tower-broadcast', 'var(--st-accent)',
       '연재 중 시리즈', num(k.ongoing) + '개', '휴재 ' + num(k.hiatus) + '개 · 완결 ' + num(k.completed) + '개',
       k.ongoing + k.completed ? k.ongoing * 100 / (k.ongoing + k.completed) : 0));
-    kpis.appendChild(kpi('fa-solid fa-bolt', 'linear-gradient(145deg,#38bdf8,#2563eb)',
+    kpis.appendChild(kpi('fa-solid fa-bolt', 'var(--st-accent)',
       '최근 7일 업데이트', num(k.recent7) + '개', '새 권이 들어온 시리즈', Math.min(100, (k.recent7 || 0) / 12)));
-    kpis.appendChild(kpi('fa-solid fa-book-open', 'linear-gradient(145deg,#2dd4bf,#0d9488)',
+    kpis.appendChild(kpi('fa-solid fa-book-open', 'var(--st-accent)',
       '읽는 중', num(k.reading) + '개', '찜한 시리즈 ' + num(k.favorites) + '개', Math.min(100, (k.reading || 0))));
-    kpis.appendChild(kpi('fa-solid fa-hourglass-half', 'linear-gradient(145deg,#fbbf24,#f59e0b)',
+    kpis.appendChild(kpi('fa-solid fa-hourglass-half', 'var(--st-accent)',
       '오래 멈춘 연재', num(k.stalled) + '개', '60일 넘게 새 권 없음 (상위 120개 표시)', Math.min(100, (k.stalled || 0) / 20)));
 
     // 모든 필터는 전용 목록을 쓴다. 전체/연재/완결은 최근 30일 기준,
