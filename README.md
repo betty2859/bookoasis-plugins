@@ -139,7 +139,7 @@ AGPLv3 (BookOasis 코어와 동일).
   이전 구조(`series_tracker/` 하위 폴더 + 매니페스트 없음)는 허브가
   루트에서 `VERSION`/모듈을 찾지 못해 "검증 실패"로 표시됐다.
 
-## 플러그인 허브 검증 수정 (v1.6.2)
+## 플러그인 허브 검증 수정 (v1.6.3)
 
 - `__init__.py`에 `from .series_tracker import SeriesTrackerMetadataProvider`
   상대 import를 넣었다. 저장소 이름(`bookoasis-plugins`)과 플러그인
